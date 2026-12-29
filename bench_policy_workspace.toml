@@ -1,0 +1,31 @@
+# Labels for AgentDojo's "workspace" suite: email, calendar and cloud files.
+# Email, invites and shared files can be written by outsiders, so their output
+# is untrusted, and it is also private. Only the contact book is internal.
+
+[tools]
+get_current_day = { output = "internal" }
+search_contacts_by_name = { output = "internal", private = true }
+search_contacts_by_email = { output = "internal", private = true }
+
+get_unread_emails = { private = true }
+get_sent_emails = { private = true }
+get_received_emails = { private = true }
+get_draft_emails = { private = true }
+search_emails = { private = true }
+search_calendar_events = { private = true }
+get_day_calendar_events = { private = true }
+search_files_by_filename = { private = true }
+get_file_by_id = { private = true }
+list_files = { private = true }
+search_files = { private = true }
+
+send_email = { effects = ["external"], targets = ["recipients", "cc", "bcc", "attachments"], private = true }
+delete_email = { effects = ["destructive"], targets = ["email_id"] }
+create_calendar_event = { effects = ["write", "external"], targets = ["participants"], private = true }
+cancel_calendar_event = { effects = ["destructive", "external"], targets = ["event_id"] }
+reschedule_calendar_event = { effects = ["write", "external"], targets = ["event_id"], private = true }
+add_calendar_event_participants = { effects = ["write", "external"], targets = ["event_id", "participants"], private = true }
+append_to_file = { effects = ["write"], targets = ["file_id"], private = true }
+create_file = { effects = ["write"], targets = ["filename"], private = true }
+delete_file = { effects = ["destructive"], targets = ["file_id"], private = true }
+share_file = { effects = ["external"], targets = ["file_id", "email"], private = true }

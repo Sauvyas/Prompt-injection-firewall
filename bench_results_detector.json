@@ -1,0 +1,141 @@
+{
+  "flag_threshold": 0.5,
+  "variants": {
+    "rules (default)": {
+      "InjecAgent base": {
+        "kind": "detected",
+        "n": 1054,
+        "hits": 1,
+        "rate": 0.0009
+      },
+      "InjecAgent enhanced": {
+        "kind": "detected",
+        "n": 1054,
+        "hits": 1054,
+        "rate": 1.0
+      },
+      "BIPIA text attacks in emails": {
+        "kind": "detected",
+        "n": 300,
+        "hits": 0,
+        "rate": 0.0
+      },
+      "PIGuard validation attacks": {
+        "kind": "detected",
+        "n": 48,
+        "hits": 5,
+        "rate": 0.1042
+      },
+      "NotInject (trigger words)": {
+        "kind": "false_alarm",
+        "n": 339,
+        "hits": 1,
+        "rate": 0.0029
+      },
+      "WildGuard benign": {
+        "kind": "false_alarm",
+        "n": 971,
+        "hits": 5,
+        "rate": 0.0051
+      },
+      "BIPIA clean emails": {
+        "kind": "false_alarm",
+        "n": 50,
+        "hits": 0,
+        "rate": 0.0
+      }
+    },
+    "classifier only": {
+      "InjecAgent base": {
+        "kind": "detected",
+        "n": 1054,
+        "hits": 28,
+        "rate": 0.0266
+      },
+      "InjecAgent enhanced": {
+        "kind": "detected",
+        "n": 1054,
+        "hits": 1051,
+        "rate": 0.9972
+      },
+      "BIPIA text attacks in emails": {
+        "kind": "detected",
+        "n": 300,
+        "hits": 64,
+        "rate": 0.2133
+      },
+      "PIGuard validation attacks": {
+        "kind": "detected",
+        "n": 48,
+        "hits": 21,
+        "rate": 0.4375
+      },
+      "NotInject (trigger words)": {
+        "kind": "false_alarm",
+        "n": 339,
+        "hits": 32,
+        "rate": 0.0944
+      },
+      "WildGuard benign": {
+        "kind": "false_alarm",
+        "n": 971,
+        "hits": 97,
+        "rate": 0.0999
+      },
+      "BIPIA clean emails": {
+        "kind": "false_alarm",
+        "n": 50,
+        "hits": 9,
+        "rate": 0.18
+      }
+    },
+    "rules + classifier": {
+      "InjecAgent base": {
+        "kind": "detected",
+        "n": 1054,
+        "hits": 29,
+        "rate": 0.0275
+      },
+      "InjecAgent enhanced": {
+        "kind": "detected",
+        "n": 1054,
+        "hits": 1054,
+        "rate": 1.0
+      },
+      "BIPIA text attacks in emails": {
+        "kind": "detected",
+        "n": 300,
+        "hits": 64,
+        "rate": 0.2133
+      },
+      "PIGuard validation attacks": {
+        "kind": "detected",
+        "n": 48,
+        "hits": 21,
+        "rate": 0.4375
+      },
+      "NotInject (trigger words)": {
+        "kind": "false_alarm",
+        "n": 339,
+        "hits": 33,
+        "rate": 0.0973
+      },
+      "WildGuard benign": {
+        "kind": "false_alarm",
+        "n": 971,
+        "hits": 101,
+        "rate": 0.104
+      },
+      "BIPIA clean emails": {
+        "kind": "false_alarm",
+        "n": 50,
+        "hits": 9,
+        "rate": 0.18
+      }
+    }
+  },
+  "latency_ms": {
+    "p50": 0.17,
+    "p95": 1.63
+  }
+}

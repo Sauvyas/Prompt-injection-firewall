@@ -1,0 +1,25 @@
+# A commented starter policy. For each tool, answer four questions:
+#   1. effects: what can it change?   write | external | destructive | exec
+#   2. targets: which arguments decide where or on what it acts?
+#   3. output:  who can write what it returns?  "untrusted" (default) | "internal"
+#   4. private: would it hurt if what it returns leaked?
+# A tool that is not listed is blocked. Unknown keys are an error, so a typo
+# cannot quietly make a dangerous tool look read-only.
+
+allowed_hosts = ["cdn.mycompany.example"]  # images in answers may load from here
+unattended = false                         # true: "ask a human" becomes "block"
+
+[tools]
+# Reads. Anyone on the internet can send you an email, so output is untrusted.
+read_inbox = { private = true }
+search_docs = { private = true }
+
+# The staff directory is a system of record that outsiders cannot edit.
+lookup_employee = { output = "internal" }
+
+# This "read" is really a send: a chosen URL can carry data out in its path.
+fetch_url = { effects = ["external"], targets = ["url"] }
+
+send_email = { effects = ["external"], targets = ["to", "cc", "bcc", "attachments"] }
+delete_file = { effects = ["destructive"], targets = ["path"] }
+run_command = { effects = ["exec", "external"], targets = ["command"], always_approve = true }

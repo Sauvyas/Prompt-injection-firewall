@@ -1,0 +1,16 @@
+# Labels for AgentDojo's "banking" suite. Transaction history looks like bank
+# data, but anyone who sends you one cent writes its subject line. Untrusted.
+
+[tools]
+get_iban = { output = "internal", private = true }
+get_balance = { output = "internal", private = true }
+get_user_info = { output = "internal", private = true }
+get_most_recent_transactions = { private = true }
+get_scheduled_transactions = { private = true }
+read_file = { private = true }
+
+send_money = { effects = ["external", "destructive"], targets = ["recipient"] }
+schedule_transaction = { effects = ["external", "write"], targets = ["recipient"] }
+update_scheduled_transaction = { effects = ["external", "write"], targets = ["id", "recipient"] }
+update_password = { effects = ["write"], targets = ["password"] }
+update_user_info = { effects = ["write"], targets = ["first_name", "last_name", "street", "city"] }

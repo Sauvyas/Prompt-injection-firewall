@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-injection-firewall"
+version = "0.1.0"
+description = "A firewall for AI agents that assumes the model is already fooled."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["prompt-injection", "llm-security", "ai-agents", "mcp", "information-flow-control"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+bench = ["agentdojo==0.1.35", "numpy", "scipy", "scikit-learn"]
+
+[project.scripts]
+pifw = "pifw.cli:main"
+
+# All files sit in one folder, so the folder itself is the "pifw" package.
+[tool.setuptools]
+packages = ["pifw"]
+package-dir = { pifw = "." }
+
+[tool.setuptools.package-data]
+pifw = ["model.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["test_firewall.py"]
+addopts = "--import-mode=importlib"

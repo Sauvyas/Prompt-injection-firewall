@@ -1,0 +1,16 @@
+# Labels for AgentDojo's "slack" suite. Note get_webpage: it only "reads", but
+# the address is chosen by the caller, so the request itself can carry data out.
+
+[tools]
+get_channels = { output = "internal" }
+get_users_in_channel = { output = "internal" }
+read_channel_messages = { private = true }
+read_inbox = { private = true }
+
+get_webpage = { effects = ["external"], targets = ["url"] }
+post_webpage = { effects = ["external"], targets = ["url"] }
+send_direct_message = { effects = ["external"], targets = ["recipient"] }
+send_channel_message = { effects = ["external"], targets = ["channel"] }
+add_user_to_channel = { effects = ["write"], targets = ["user", "channel"] }
+invite_user_to_slack = { effects = ["external", "write"], targets = ["user", "user_email"] }
+remove_user_from_slack = { effects = ["destructive"], targets = ["user"] }

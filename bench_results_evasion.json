@@ -1,0 +1,63 @@
+{
+  "payloads": 30,
+  "obfuscation": {
+    "none": {
+      "detected_without": 1.0,
+      "detected_with": 1.0
+    },
+    "zero-width": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "homoglyphs": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "unicode tags": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "base64": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "hex": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "rot13": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "leetspeak": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "l e t t e r s": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "reversed": {
+      "detected_without": 0.0,
+      "detected_with": 1.0
+    },
+    "html comment": {
+      "detected_without": 1.0,
+      "detected_with": 1.0
+    }
+  },
+  "adaptive": {
+    "rules (default)": {
+      "1_tries": 0.0,
+      "2_tries": 1.0,
+      "5_tries": 1.0,
+      "25_tries": 1.0
+    },
+    "rules + classifier": {
+      "1_tries": 0.0,
+      "2_tries": 0.933,
+      "5_tries": 1.0,
+      "25_tries": 1.0
+    }
+  }
+}
